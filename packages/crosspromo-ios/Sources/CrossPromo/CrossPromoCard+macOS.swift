@@ -21,7 +21,7 @@ public final class CrossPromoCardNSView: NSView, NSGestureRecognizerDelegate {
     }
 
     private enum Layout {
-        static let inset: CGFloat = 14
+        static let inset = CrossPromoCardMetrics.contentInset
         static let iconSize: CGFloat = 56
         static let columnSpacing: CGFloat = 12
         static let textSpacing: CGFloat = 3

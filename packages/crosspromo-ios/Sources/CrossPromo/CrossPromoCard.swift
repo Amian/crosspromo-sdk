@@ -205,10 +205,10 @@ public final class CrossPromoCardUIView: UIView {
             iconView.bottomAnchor.constraint(equalTo: iconWrapper.bottomAnchor),
         ])
         expandedLayoutConstraints = [
-            container.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 14),
-            container.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -14),
-            container.topAnchor.constraint(equalTo: topAnchor, constant: 14),
-            container.bottomAnchor.constraint(equalTo: bottomAnchor, constant: -14),
+            container.leadingAnchor.constraint(equalTo: leadingAnchor, constant: CrossPromoCardMetrics.contentInset),
+            container.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -CrossPromoCardMetrics.contentInset),
+            container.topAnchor.constraint(equalTo: topAnchor, constant: CrossPromoCardMetrics.contentInset),
+            container.bottomAnchor.constraint(equalTo: bottomAnchor, constant: -CrossPromoCardMetrics.contentInset),
             heightAnchor.constraint(greaterThanOrEqualToConstant: 84),
         ]
         collapsedHeightConstraint = heightAnchor.constraint(equalToConstant: 0)

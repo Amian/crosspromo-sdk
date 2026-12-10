@@ -53,7 +53,8 @@ SwiftUI, including inside lists and forms. Do not wrap it in `UIViewRepresentabl
 ### Offer an ad-free option at an ad placement
 
 Use `.removeAds(...)` on each SwiftUI card where you want to offer an ad-free
-option. The footer sits directly below the displayed ad and occupies no space
+option. The footer uses secondary text and aligns with the card's content inset.
+It sits below the displayed ad and occupies no space
 while the placement is loading, returns no ad, or fails. Pass `nil` for
 placements where your app has no offer.
 

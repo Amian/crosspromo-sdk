@@ -8,6 +8,10 @@
 #if canImport(UIKit) || os(macOS)
 import SwiftUI
 
+enum CrossPromoCardMetrics {
+    static let contentInset: CGFloat = 14
+}
+
 /// An app-owned ad-free offer to show beneath a CrossPromo card.
 public struct CrossPromoRemoveAds {
     fileprivate let label: Text
@@ -71,28 +75,29 @@ private struct CrossPromoOfferLayout<Card: View>: View {
     let offer: CrossPromoRemoveAds?
 
     private enum Layout {
-        static var gap: CGFloat { 4 }
-        static var bottomPadding: CGFloat { 8 }
+        static var labelSpacing: CGFloat { 4 }
+        static var footerSpacing: CGFloat { 12 }
         static var touchTarget: CGFloat { 44 }
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: Layout.gap) {
+        VStack(alignment: .leading, spacing: Layout.footerSpacing) {
             card
 
             if let offer {
                 Button(action: offer.action) {
-                    HStack(spacing: Layout.gap) {
+                    HStack(spacing: Layout.labelSpacing) {
                         offer.label
                             .lineLimit(nil)
                             .fixedSize(horizontal: false, vertical: true)
                         Image(systemName: "chevron.forward")
+                            .imageScale(.small)
                             .accessibilityHidden(true)
                     }
-                    .font(.caption)
-                    .foregroundStyle(.tint)
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
                     .multilineTextAlignment(.leading)
-                    .padding(.bottom, Layout.bottomPadding)
+                    .padding(.horizontal, CrossPromoCardMetrics.contentInset)
                     #if !os(macOS)
                     .frame(
                         minWidth: Layout.touchTarget,
