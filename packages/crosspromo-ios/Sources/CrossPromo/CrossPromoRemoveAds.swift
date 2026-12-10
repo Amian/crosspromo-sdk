@@ -76,7 +76,7 @@ private struct CrossPromoOfferLayout<Card: View>: View {
 
     private enum Layout {
         static var labelSpacing: CGFloat { 4 }
-        static var footerSpacing: CGFloat { 12 }
+        static var footerSpacing: CGFloat { 8 }
         static var touchTarget: CGFloat { 44 }
     }
 
@@ -102,7 +102,7 @@ private struct CrossPromoOfferLayout<Card: View>: View {
                     .frame(
                         minWidth: Layout.touchTarget,
                         minHeight: Layout.touchTarget,
-                        alignment: .leading
+                        alignment: .topLeading
                     )
                     #endif
                     .contentShape(Rectangle())
